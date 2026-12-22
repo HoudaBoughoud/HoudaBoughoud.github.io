@@ -330,36 +330,4 @@
 <script src="script.js" defer></script>
 </body>
 </html>
-<script>
-(function(){
-var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var R=["Ingénieure Digital & Intelligence Artificielle","IA appliquée à la santé","Data Science & Développement"],i=0,n=0,d=false,el=document.getElementById("sub");
-function ty(){var t=R[i];if(rm){el.textContent=t;return}n+=d?-1:1;el.textContent=t.slice(0,n);var s=d?30:65;if(!d&&n===t.length){d=true;s=1700}else if(d&&n===0){d=false;i=(i+1)%R.length;s=300}setTimeout(ty,s)}
-if(el)ty();
-var fr=document.getElementById("fr");
-addEventListener("pointermove",function(e){if(rm)return;fr.style.transform="rotateY("+((e.clientX/innerWidth-.5)*6)+"deg) rotateX("+((e.clientY/innerHeight-.5)*-4)+"deg)"});
-var nm=document.getElementById("nm"),li=0;nm.setAttribute("aria-label","Houda Boughoud");nm.innerHTML=nm.dataset.t.split("|").map(function(w){return '<span class="w" aria-hidden="true">'+w.split("").map(function(c){return '<span class="l" style="--i:'+(li++)+'">'+c+'</span>'}).join("")+'</span>'}).join("<br>");
-var cvb=document.getElementById("cvb"),cvs=document.getElementById("cvs");
-cvb.addEventListener("click",function(){
-var bin=atob(CV_B64),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
-var blob=new Blob([u],{type:"application/pdf"});
-if(!window.claude||!claude.use){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="CV_Houda_Boughoud.pdf";document.body.appendChild(a);a.click();a.remove();cvs.textContent="CV enregistré en PDF. Ouvrez-le pour l’imprimer.";return}
-claude.use("downloads").then(function(d){
-if(!d){cvs.textContent="Téléchargement indisponible dans cette vue : ouvrez le portfolio dans un navigateur.";return}
-return d.save({filename:"CV_Houda_Boughoud.pdf",data:blob}).then(function(){cvs.textContent="CV enregistré en PDF. Ouvrez-le pour l’imprimer.";},function(e){cvs.textContent=(e&&e.code==="declined")?"Téléchargement annulé.":"Le téléchargement a échoué, réessayez."})
-}).catch(function(){cvs.textContent="Le téléchargement a échoué, réessayez."})});
-var fm=document.getElementById("fm"),fs=document.getElementById("fs");
-fm.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("fn").value.trim(),m=document.getElementById("fe").value.trim(),t=document.getElementById("fmsg").value.trim();
-if(!n||!t||!/^\S+@\S+\.\S+$/.test(m)){fs.textContent="Complétez les trois champs avec une adresse e-mail valide.";return}
-var b=t+"\n\n—\n"+n+"\n"+m;
-fs.textContent="Votre application e-mail s’ouvre avec le message prêt à envoyer.";
-location.href="mailto:boughoudh@gmail.com?subject="+encodeURIComponent("Message depuis votre portfolio – "+n)+"&body="+encodeURIComponent(b)});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.06});
-document.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
-})();
-</script>
-</body>
-<script src="script.js" defer></script>
 
-
-</html>
