@@ -141,8 +141,8 @@ if (themeToggle) {
         var dark = document.body.classList.contains("dark-mode");
 
         themeToggle.textContent = dark
-            ? "☀️ Mode clair"
-            : "🌙 Mode sombre";
+            ? " Mode clair"
+            : " Mode sombre";
     });
 }
 
