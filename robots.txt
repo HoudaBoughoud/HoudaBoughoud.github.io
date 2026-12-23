@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://houdaboughoud.github.io/sitemap.xml
